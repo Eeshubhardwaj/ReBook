@@ -1,0 +1,599 @@
+.rb-home {
+  --rb-forest: #174c3c;
+  --rb-forest-deep: #10372b;
+  --rb-ivory: #f7f5ef;
+  --rb-bg: #fbfcfa;
+  --rb-ink: #1e2923;
+  --rb-muted: #55635b;
+  --rb-rule: #ddd8cb;
+  color: var(--rb-ink);
+  background-color: var(--rb-bg);
+}
+
+.rb-home a {
+  text-decoration: none;
+}
+
+/* =========================================================
+   1. ASYMMETRIC EDITORIAL HERO
+   ========================================================= */
+.rb-hero {
+  background-color: var(--rb-ivory);
+  border-bottom: 1px solid var(--rb-rule);
+}
+
+.rb-hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  min-height: 520px;
+}
+
+.rb-hero-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(2.75rem, 5vw, 4.75rem) clamp(1.25rem, 4vw, 4rem) clamp(2.75rem, 5vw, 4.75rem) 0;
+}
+
+.rb-kicker {
+  display: inline-block;
+  margin-bottom: 0.9rem;
+  color: var(--rb-forest);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.rb-hero-title {
+  margin: 0 0 1.15rem;
+  color: var(--rb-forest-deep);
+  font-family: 'Merriweather', Georgia, serif;
+  font-size: clamp(2.2rem, 4.3vw, 3.35rem);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.rb-hero-desc {
+  max-width: 500px;
+  margin: 0 0 1.75rem;
+  color: var(--rb-muted);
+  font-size: 1.03rem;
+  line-height: 1.7;
+}
+
+.rb-hero-search {
+  max-width: 520px;
+  display: flex;
+  align-items: stretch;
+  border: 1px solid #bfb9aa;
+  border-radius: 3px;
+  background-color: #ffffff;
+}
+
+.rb-hero-search:focus-within {
+  border-color: var(--rb-forest);
+  box-shadow: 0 0 0 3px rgba(23, 76, 60, 0.12);
+}
+
+.rb-hero-search-field {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0 0.9rem;
+}
+
+.rb-hero-search-field i {
+  color: var(--rb-muted);
+}
+
+.rb-hero-search-field input {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 0.78rem 0;
+  font-size: 0.94rem;
+  color: var(--rb-ink);
+  outline: none;
+}
+
+.rb-hero-search-field input::placeholder {
+  color: #77827b;
+}
+
+.rb-hero-search-btn {
+  border: 0;
+  background-color: var(--rb-forest);
+  color: #ffffff;
+  padding: 0 1.45rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background-color 150ms ease;
+}
+
+.rb-hero-search-btn:hover {
+  background-color: var(--rb-forest-deep);
+}
+
+.rb-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.rb-btn-solid {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.72rem 1.45rem;
+  border: 1px solid var(--rb-forest);
+  border-radius: 3px;
+  background-color: var(--rb-forest);
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.rb-btn-solid:hover {
+  background-color: var(--rb-forest-deep);
+  border-color: var(--rb-forest-deep);
+  color: #ffffff;
+}
+
+.rb-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.72rem 1.45rem;
+  border: 1px solid var(--rb-forest);
+  border-radius: 3px;
+  background-color: transparent;
+  color: var(--rb-forest);
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.rb-btn-outline:hover {
+  background-color: var(--rb-forest);
+  color: #ffffff;
+}
+
+.rb-hero-media {
+  position: relative;
+  min-height: 460px;
+  border-left: 1px solid var(--rb-rule);
+  overflow: hidden;
+  background-color: #e9e5da;
+}
+
+.rb-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* =========================================================
+   2. RECENTLY LISTED MARKETPLACE SECTION
+   ========================================================= */
+.rb-section {
+  padding: 4rem 0;
+}
+
+.rb-catalog {
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--rb-rule);
+}
+
+.rb-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-bottom: 1.15rem;
+  margin-bottom: 2rem;
+  border-bottom: 2px solid var(--rb-forest);
+}
+
+.rb-section-head h2 {
+  margin: 0 0 0.25rem;
+  color: var(--rb-forest-deep);
+  font-family: 'Merriweather', Georgia, serif;
+  font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+  font-weight: 700;
+}
+
+.rb-section-head p {
+  margin: 0;
+  color: var(--rb-muted);
+  font-size: 0.94rem;
+}
+
+.rb-tabs {
+  display: inline-flex;
+  gap: 0.35rem;
+}
+
+.rb-tab {
+  border: 1px solid var(--rb-rule);
+  border-radius: 3px;
+  background-color: var(--rb-bg);
+  color: var(--rb-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.42rem 0.9rem;
+  transition: all 140ms ease;
+}
+
+.rb-tab:hover {
+  border-color: var(--rb-forest);
+  color: var(--rb-forest);
+}
+
+.rb-tab.is-active {
+  border-color: var(--rb-forest);
+  background-color: var(--rb-forest);
+  color: #ffffff;
+}
+
+.rb-editorial-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--rb-forest);
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.rb-editorial-link:hover {
+  color: var(--rb-forest-deep);
+  text-decoration: underline;
+}
+
+/* =========================================================
+   3. EDITORIAL CATEGORY DIRECTORY (NO GENERIC BOX GRID)
+   ========================================================= */
+.rb-departments {
+  background-color: var(--rb-bg);
+  border-bottom: 1px solid var(--rb-rule);
+}
+
+.rb-dept-photo-box {
+  border: 1px solid var(--rb-rule);
+  background-color: var(--rb-ivory);
+}
+
+.rb-dept-photo-box img {
+  width: 100%;
+  height: 410px;
+  object-fit: cover;
+  display: block;
+}
+
+.rb-dept-caption {
+  padding: 0.85rem 1rem;
+  font-size: 0.82rem;
+  color: var(--rb-muted);
+  border-top: 1px solid var(--rb-rule);
+}
+
+.rb-dept-header {
+  margin-bottom: 1.5rem;
+}
+
+.rb-dept-header h2 {
+  margin: 0 0 0.4rem;
+  color: var(--rb-forest-deep);
+  font-family: 'Merriweather', Georgia, serif;
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+  font-weight: 700;
+}
+
+.rb-dept-header p {
+  margin: 0;
+  color: var(--rb-muted);
+  font-size: 0.95rem;
+}
+
+.rb-dept-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid var(--rb-rule);
+}
+
+.rb-dept-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1rem;
+  border-bottom: 1px solid var(--rb-rule);
+  color: var(--rb-ink);
+  transition: background-color 140ms ease, padding-left 140ms ease;
+}
+
+.rb-dept-row:nth-child(odd) {
+  border-right: 1px solid var(--rb-rule);
+}
+
+.rb-dept-row:hover {
+  background-color: var(--rb-ivory);
+  padding-left: 1.25rem;
+  color: var(--rb-forest);
+}
+
+.rb-dept-row-left {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+}
+
+.rb-dept-num {
+  font-family: 'Merriweather', Georgia, serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--rb-forest);
+}
+
+.rb-dept-name {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.rb-dept-arrow {
+  color: var(--rb-muted);
+  transition: transform 140ms ease, color 140ms ease;
+}
+
+.rb-dept-row:hover .rb-dept-arrow {
+  transform: translateX(4px);
+  color: var(--rb-forest);
+}
+
+/* =========================================================
+   4. HOW REBOOK WORKS (RULED 3-COLUMN PROCESS BAND)
+   ========================================================= */
+.rb-process {
+  background-color: var(--rb-ivory);
+  border-bottom: 1px solid var(--rb-rule);
+}
+
+.rb-process-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--rb-rule);
+  border-bottom: 1px solid var(--rb-rule);
+}
+
+.rb-process-col {
+  padding: 2rem 1.75rem;
+}
+
+.rb-process-col + .rb-process-col {
+  border-left: 1px solid var(--rb-rule);
+}
+
+.rb-process-step {
+  font-family: 'Merriweather', Georgia, serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--rb-forest);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.rb-process-col h3 {
+  margin: 0 0 0.6rem;
+  color: var(--rb-forest-deep);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.rb-process-col p {
+  margin: 0;
+  color: var(--rb-muted);
+  font-size: 0.93rem;
+  line-height: 1.65;
+}
+
+/* =========================================================
+   5. VERIFIABLE TRUST & PLATFORM STANDARDS
+   ========================================================= */
+.rb-trust {
+  background-color: #ffffff;
+  padding: 3.25rem 0;
+}
+
+.rb-trust-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  padding-bottom: 2.75rem;
+  border-bottom: 1px solid var(--rb-rule);
+}
+
+.rb-trust-item h3 {
+  margin: 0 0 0.45rem;
+  color: var(--rb-forest-deep);
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.rb-trust-item p {
+  margin: 0;
+  color: var(--rb-muted);
+  font-size: 0.87rem;
+  line-height: 1.6;
+}
+
+.rb-closing-strip {
+  margin-top: 2.5rem;
+  padding: 2rem 2.25rem;
+  background-color: var(--rb-forest);
+  color: #ffffff;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.rb-closing-strip h2 {
+  margin: 0 0 0.25rem;
+  color: #ffffff;
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  font-weight: 700;
+}
+
+.rb-closing-strip p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 0.94rem;
+}
+
+.rb-btn-ivory {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.68rem 1.35rem;
+  background-color: var(--rb-ivory);
+  color: var(--rb-forest-deep);
+  border: 1px solid var(--rb-ivory);
+  border-radius: 3px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.rb-btn-ivory:hover {
+  background-color: #ffffff;
+  color: var(--rb-forest-deep);
+}
+
+.rb-btn-ghost-white {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.68rem 1.35rem;
+  background-color: transparent;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 3px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.rb-btn-ghost-white:hover {
+  border-color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================= */
+@media (max-width: 991.98px) {
+  .rb-hero-grid {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .rb-hero-content {
+    padding: 2.5rem 0;
+  }
+
+  .rb-hero-media {
+    min-height: 300px;
+    max-height: 340px;
+    border-left: 0;
+    border-top: 1px solid var(--rb-rule);
+  }
+
+  .rb-process-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rb-process-col {
+    padding: 1.5rem 0;
+  }
+
+  .rb-process-col + .rb-process-col {
+    border-left: 0;
+    border-top: 1px solid var(--rb-rule);
+  }
+
+  .rb-trust-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .rb-closing-strip {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .rb-dept-list {
+    grid-template-columns: 1fr;
+  }
+
+  .rb-dept-row:nth-child(odd) {
+    border-right: 0;
+  }
+
+  .rb-dept-photo-box img {
+    height: 260px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .rb-section {
+    padding: 2.75rem 0;
+  }
+
+  .rb-hero-search {
+    flex-direction: column;
+    border: 0;
+    background: transparent;
+    gap: 0.5rem;
+  }
+
+  .rb-hero-search-field {
+    border: 1px solid #bfb9aa;
+    background-color: #ffffff;
+    border-radius: 3px;
+  }
+
+  .rb-hero-search-btn {
+    min-height: 44px;
+    border-radius: 3px;
+  }
+
+  .rb-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .rb-section-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .rb-trust-grid {
+    grid-template-columns: 1fr;
+    gap: 1.35rem;
+  }
+
+  .rb-closing-strip {
+    padding: 1.5rem;
+  }
+}

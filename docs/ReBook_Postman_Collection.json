@@ -1,0 +1,208 @@
+{
+  "info": {
+    "name": "ReBook REST API Collection",
+    "_postman_id": "rebook-mca-ese-collection-2026",
+    "description": "Complete Postman collection for testing ReBook – Used Academic Book Marketplace APIs (Auth, Books, Users, Requests, Dashboard, Admin).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "token", "value": "" },
+    { "key": "adminToken", "value": "" },
+    { "key": "bookId", "value": "" },
+    { "key": "requestId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "2. Auth - Register Student",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Kiran Patel\",\n  \"college\": \"NIT Surathkal\",\n  \"email\": \"kiran@rebook.edu\",\n  \"studentId\": \"MCA2026-099\",\n  \"password\": \"Student@123\",\n  \"confirmPassword\": \"Student@123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "3. Auth - Login Student",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"aarav@rebook.edu\",\n  \"password\": \"Student@123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "4. Auth - Get Current User",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/auth/me"
+      }
+    },
+    {
+      "name": "5. Books - Browse & Filter",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/books?search=Clean&category=Programming&sort=price_asc&page=1&limit=9"
+      }
+    },
+    {
+      "name": "6. Books - Get Book Details",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/books/{{bookId}}"
+      }
+    },
+    {
+      "name": "7. Books - Create Book Listing",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/books",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Node.js Design Patterns\",\n  \"author\": \"Mario Casciaro\",\n  \"subject\": \"Backend Web Development\",\n  \"category\": \"Programming\",\n  \"semester\": \"Semester 4\",\n  \"condition\": \"Like New\",\n  \"description\": \"Clean copy with no highlights.\",\n  \"price\": 420,\n  \"listingType\": \"Both\",\n  \"exchangePreference\": \"Learning React or MongoDB book\"\n}"
+        }
+      }
+    },
+    {
+      "name": "8. Books - Update Listing (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/books/{{bookId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"price\": 390,\n  \"condition\": \"Good\"\n}"
+        }
+      }
+    },
+    {
+      "name": "9. Books - Delete Listing (DELETE)",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/books/{{bookId}}"
+      }
+    },
+    {
+      "name": "10. Users - Get & Update Profile",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/users/profile",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Aarav Sharma\",\n  \"college\": \"NIT Surathkal\",\n  \"studentId\": \"MCA2025-014\"\n}"
+        }
+      }
+    },
+    {
+      "name": "11. Users - My Listings",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/users/my-listings"
+      }
+    },
+    {
+      "name": "12. Requests - Send Purchase Enquiry",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/requests",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"bookId\": \"{{bookId}}\",\n  \"requestType\": \"Purchase\",\n  \"contactInfo\": \"student@rebook.edu\",\n  \"message\": \"Interested in purchasing this book on campus.\"\n}"
+        }
+      }
+    },
+    {
+      "name": "13. Requests - Send Exchange Request",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/requests",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"bookId\": \"{{bookId}}\",\n  \"requestType\": \"Exchange\",\n  \"offeredBookTitle\": \"Java: The Complete Reference\",\n  \"offeredBookDescription\": \"Like New condition, 12th edition\",\n  \"message\": \"Would like to swap textbooks for Semester 3.\"\n}"
+        }
+      }
+    },
+    {
+      "name": "14. Requests - Incoming & Sent",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/requests/incoming"
+      }
+    },
+    {
+      "name": "15. Requests - Update Status (PATCH)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/requests/{{requestId}}/status",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Accepted\"\n}"
+        }
+      }
+    },
+    {
+      "name": "16. Dashboard - Student Stats",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/dashboard/stats"
+      }
+    },
+    {
+      "name": "17. Admin - Platform Stats",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+        "url": "{{baseUrl}}/admin/stats"
+      }
+    },
+    {
+      "name": "18. Admin - Manage Users / Books / Requests",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+        "url": "{{baseUrl}}/admin/books"
+      }
+    }
+  ]
+}
